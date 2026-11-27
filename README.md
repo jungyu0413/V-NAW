@@ -1,4 +1,4 @@
-<h2 align="center">V-NAW: Video-based Noise-aware Adaptive Weighting<br>for Facial Expression Recognition</h2>
+<h2 align="center">V-NAW: Video-based Noise-aware Adaptive Weighting for Facial Expression Recognition</h2>
 
 <p align="center">
   <a href="https://jungyu0413.github.io/"><strong>JunGyu Lee</strong></a>
