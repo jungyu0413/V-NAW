@@ -6,14 +6,16 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from src.utils import *
-from src.model import *
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vnaw.utils import *
+from vnaw.model import *
 import argparse
 import numpy as np
 import random
 import wandb
 from tqdm import tqdm
-from data.data_loader import build_seq_dataset
+from vnaw.data.data_loader import build_seq_dataset
 
 def get_args_parser():
     parser = argparse.ArgumentParser('NLA_ABAW', add_help=False)

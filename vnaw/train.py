@@ -1,6 +1,6 @@
 import torch
-from src.utils import *
-from src.loss import *
+from vnaw.utils import *
+from vnaw.loss import *
 from tqdm import tqdm
 import torch.nn as nn
 

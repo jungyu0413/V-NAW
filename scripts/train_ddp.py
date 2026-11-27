@@ -6,8 +6,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from src.utils import *
-from src.model import *
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vnaw.utils import *
+from vnaw.model import *
 import torch.distributed as dist
 import torch.multiprocessing as mp
 import argparse
@@ -16,8 +18,8 @@ import random
 import wandb
 import warnings
 from tqdm import tqdm
-from data.data_loader import DDPImbalancedDatasetSampler
-from data.data_loader import build_seq_dataset
+from vnaw.data.data_loader import DDPImbalancedDatasetSampler
+from vnaw.data.data_loader import build_seq_dataset
 
 warnings.filterwarnings('ignore')
 
@@ -45,7 +47,7 @@ def get_args_parser():
     parser.add_argument('--temporal_aug', default=True, type=lambda x: (str(x).lower() == 'true'))
     parser.add_argument('--train_csv_path', type=str, default='/workspace/ABAW8/6th ABAW Annotations/EXPR_Recognition_Challenge/Train_Set')
     parser.add_argument('--valid_csv_path', type=str, default='/workspace/ABAW8/6th ABAW Annotations/EXPR_Recognition_Challenge/Validation_Set')
-    parser.add_argument('--output_dir', default='/workspace/weights')
+    parser.add_argument('--output_dir', default='./weights')
     parser.add_argument('--device', default='cuda')
     parser.add_argument('--seed', default=1, type=int)
     parser.add_argument('--num_workers', default=10, type=int)

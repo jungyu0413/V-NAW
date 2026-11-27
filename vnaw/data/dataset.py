@@ -8,12 +8,12 @@ from PIL import ImageFile
 import torchvision.transforms.transforms as transforms
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 
-from data.face_detector import Face_detector
+from vnaw.data.face_detector import Face_detector
 # from data.randaugment import RandAugment
 # from data.randaugment import augment_list, Cutout
-from data.randaugment import *
-from data.randaugment import Cutout
-from data.misc import get_img_file, get_vid_file
+from vnaw.data.randaugment import *
+from vnaw.data.randaugment import Cutout
+from vnaw.data.misc import get_img_file, get_vid_file
 
 from PIL import Image
 import random

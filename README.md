@@ -93,7 +93,7 @@ scores 25.00.
 
 ```bash
 git clone https://github.com/jungyu0413/V-NAW.git && cd V-NAW
-pip install torch torchvision timm numpy pandas opencv-python pillow tqdm wandb torchsampler onnxruntime
+pip install -r requirements.txt
 ```
 
 Training logs are sent to [Weights & Biases](https://wandb.ai). Run `wandb login` first, or set `WANDB_MODE=offline`
@@ -103,29 +103,29 @@ to log locally.
 loader expects the cropped and aligned frames, one folder per video with frames named `00001.jpg`, `00002.jpg`, …,
 and the per-video EXPR annotation `.txt` files for the train and validation sets (for example,
 `EXPR_Recognition_Challenge/Train_Set` and `EXPR_Recognition_Challenge/Validation_Set` from the ABAW annotation
-release). Set the frame root in [`data/data_loader.py` lines 543 and 547](data/data_loader.py#L543-L547).
+release). Set the frame root in [`vnaw/data/data_loader.py` lines 543 and 547](vnaw/data/data_loader.py#L543-L547).
 
 **Pre-trained image encoder.** V-NAW starts from a frame-level Swin Transformer trained with
 [NLA](https://github.com/jungyu0413/NLA) on FERPlus, RAF-DB, and AffectNet. Set its checkpoint path in
-[`src/model.py` line 103](src/model.py#L103).
+[`vnaw/model.py` line 103](vnaw/model.py#L103).
 
 <br>
 
 ## 🔥 Training
 
-Single GPU (set the GPU id in [`train_exp.py` line 3](train_exp.py#L3)):
+Single GPU (set the GPU id in [`scripts/train.py` line 3](scripts/train.py#L3)):
 
 ```bash
-python train_exp.py \
+python scripts/train.py \
   --train_csv_path <ANNOTATIONS>/EXPR_Recognition_Challenge/Train_Set \
   --valid_csv_path <ANNOTATIONS>/EXPR_Recognition_Challenge/Validation_Set
 ```
 
 Multiple GPUs with DistributedDataParallel, one process per GPU listed in
-[`DDP_train_exp.py` line 3](DDP_train_exp.py#L3):
+[`scripts/train_ddp.py` line 3](scripts/train_ddp.py#L3):
 
 ```bash
-python DDP_train_exp.py \
+python scripts/train_ddp.py \
   --train_csv_path <ANNOTATIONS>/EXPR_Recognition_Challenge/Train_Set \
   --valid_csv_path <ANNOTATIONS>/EXPR_Recognition_Challenge/Validation_Set
 ```
@@ -133,14 +133,14 @@ python DDP_train_exp.py \
 The defaults match the paper: Swin backbone, 100-frame clips, AdamW with learning rate 1e-4, and the full objective
 (`--type NLA`; `--type NAW` drops the consistency term, `--type jsd` keeps only it, `--type None` is the plain
 cross-entropy baseline). `--temporal_aug` toggles frame skipping and in-frame erasing. The model with the best
-validation F1 is saved under `--output_dir` (default `./weights`).
+validation F1 is saved under `--output_dir` (default `./weights`, see [weights/README.md](weights/README.md)).
 
 <br>
 
 ## 🚀 Evaluation
 
 Validation F1 is computed after every epoch on the set given by `--valid_csv_path`, so the training logs and the
-Weights & Biases run hold the per-class and macro F1 of each checkpoint. [`src/test.py`](src/test.py) holds the
+Weights & Biases run hold the per-class and macro F1 of each checkpoint. [`vnaw/test.py`](vnaw/test.py) holds the
 evaluation loop used for the tables above.
 
 <br>
@@ -152,12 +152,16 @@ evaluation loop used for the tables above.
 
 ```
 V-NAW/
-├── train_exp.py          # single-GPU training
-├── DDP_train_exp.py      # multi-GPU training (DistributedDataParallel)
-├── data/                 # Aff-Wild2 clip loader, face detection and alignment, RandAugment, frame-level augmentations
-├── src/                  # Swin + temporal Transformer model, NAW loss, train/test loops
-├── assets/               # figures
-└── docs/                 # project page
+├── vnaw/
+│   ├── model.py              # Swin image encoder + temporal Transformer
+│   ├── loss.py               # Noise-aware Adaptive Weighting
+│   ├── dataset.py, train.py, test.py, utils.py
+│   └── data/                 # Aff-Wild2 clip loader, face detection and alignment, RandAugment, frame-level augmentations
+├── scripts/                  # train.py (single GPU), train_ddp.py (multi-GPU)
+├── weights/                  # checkpoints (weights/README.md)
+├── assets/                   # figures
+├── docs/                     # project page
+└── requirements.txt
 ```
 
 </details>

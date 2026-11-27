@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 import onnxruntime
-import data.face_utils as face_utils
+import vnaw.data.face_utils as face_utils
 
 
 class Face_detector():

@@ -1,0 +1,11 @@
+torch
+torchvision
+timm
+numpy
+pandas
+opencv-python
+pillow
+tqdm
+wandb
+torchsampler
+onnxruntime
